@@ -12,8 +12,8 @@ import emoji
 # 1. KONFIGURASI
 # ==============================================================================
 BASE_DIR = Path(__file__).resolve().parent
-# INPUT_CSV = BASE_DIR.parent / "normalisasi" / "output" / "all_data_normalized.csv"
-INPUT_CSV = BASE_DIR.parent / "anotasi_sentimen" / "anotasi_lexicon" / "output" / "all_data_lexicon.csv"
+# INPUT_CSV = BASE_DIR.parent / "normalization" / "output" / "all_data_normalized.csv"
+INPUT_CSV = BASE_DIR.parent / "anotasi_sentimen" / "claude" / "all_data_labeled.csv"
 
 OUTPUT_DIR = BASE_DIR / "output"
 OUTPUT_DEMOJI_CSV = OUTPUT_DIR / "demojization.csv"
@@ -68,7 +68,7 @@ def demojize_text(text: str, language: str = DEFAULT_EMOJI_LANGUAGE) -> tuple[st
 # 3. PROSES UTAMA & SIMPAN CSV
 # ==============================================================================
 def run_demojization() -> dict[str, Any]:
-    """Menjalankan demojization pada all_data_normalized.csv dan menyimpan hasilnya."""
+    """Menjalankan demojization pada file input CSV dan menyimpan hasilnya."""
     if not INPUT_CSV.exists():
         raise FileNotFoundError(f"File input tidak ditemukan: {INPUT_CSV}")
 

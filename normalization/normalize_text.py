@@ -1,15 +1,3 @@
-#!/usr/bin/env python3
-"""Normalisasi teks komentar multibahasa (Indonesia, Melayu, Inggris).
-
-Alur singkat per kata:
-1. Lewati akronim huruf kapital penuh (mis. FIFA, PSSI, GBK).
-2. Uraikan kontraksi bahasa Inggris (mis. don't -> do not).
-3. Untuk non-Inggris, ubah reduplikasi angka 2 (mis. negara2 -> negara-negara).
-4. Ringkas huruf yang diulang 3+ kali (mis. bagusss -> bagus, goooood -> good).
-5. Ubah slang/kata tidak baku sesuai bahasa, dengan pengaman frekuensi wordfreq
-   dan perlindungan kata campur kode.
-"""
-
 from __future__ import annotations
 
 import csv
